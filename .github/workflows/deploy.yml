@@ -30,7 +30,7 @@ jobs:
           # EC2 login username (Amazon Linux 2 uses ec2-user)
           username: ${{ secrets.EC2_USER }}
           # Private SSH key stored securely in GitHub Secrets
-          key: ${{ secrets.EC2_KEY }}
+          key: ${{ secrets.EC2_SHH_KEY }}
           # File to copy from the GitHub repository
           source: "index.html"
 

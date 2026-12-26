@@ -13,14 +13,14 @@ jobs:
       - name: Download Source Code
         uses: actions/checkout@v4
 
-      # - name: Copy HTML to EC2
-      #   uses: appleboy/scp-action@v1
-      #   with:
-      #     host: ${{ secrets.EC2_HOST }}
-      #     username: ${{ secrets.EC2_USERNAME }}
-      #     key: ${{ secrets.EC2_SSH_KEY }}
-      #     source: "index.html"
-      #     target: "/tmp"
+      - name: Copy HTML to EC2
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USERNAME }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          source: "index.html"
+          target: "/tmp"
 
       - name: Deploy HTML Page
         uses: appleboy/ssh-action@v1
@@ -29,4 +29,4 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            sudo cp index.html /var/www/html/index.html
+            sudo cp tmp/index.html /var/www/html/index.html

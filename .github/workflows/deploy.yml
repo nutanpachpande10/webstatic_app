@@ -29,4 +29,4 @@ jobs:
           username: ${{ secrets.EC2_USERNAME }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            sudo cp tmp/index.html /var/www/html/index.html
+            sudo cp /tmp/index.html /var/www/html/index.html

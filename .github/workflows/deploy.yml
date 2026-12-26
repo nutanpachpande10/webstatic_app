@@ -6,7 +6,7 @@ on:
   push:
     # Run this workflow only when code is pushed to main branch
     branches:
-      - master # Change to master if your repository uses master
+      - main # Change to master if your repository uses master
 # Jobs define the tasks that GitHub Actions must perform
 jobs:
   # Job name
